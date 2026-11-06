@@ -25,20 +25,17 @@ const modelProfileSchema = z.object({
 
 export type ModelProfile = z.infer<typeof modelProfileSchema>;
 
-const defaultProfiles: ModelProfile[] = [
-  {
+export function parseProfiles(value: string | undefined, env: NodeJS.ProcessEnv = process.env): ModelProfile[] {
+  if (!value) return [modelProfileSchema.parse({
     id: "groq-default",
-    label: "Groq · GPT OSS 120B",
-    provider: "groq",
-    model: "openai/gpt-oss-120b",
-    baseUrl: "https://api.groq.com/openai/v1",
-    apiKeyEnv: "GROQ_API_KEY",
+    label: env.SHARED_MODEL_NAME || "Groq · GPT OSS 120B",
+    provider: "openai-compatible",
+    model: env.SHARED_MODEL_ID || "openai/gpt-oss-120b",
+    baseUrl: env.SHARED_MODEL_BASE_URL || "https://api.groq.com/openai/v1",
+    apiKeyEnv: env.SHARED_MODEL_API_KEY || env.SHARED_MODEL_ID || env.SHARED_MODEL_NAME || env.SHARED_MODEL_BASE_URL
+      ? "SHARED_MODEL_API_KEY" : "GROQ_API_KEY",
     requiredAccessTier: "LIMITED",
-  },
-];
-
-function parseProfiles(value: string | undefined): ModelProfile[] {
-  if (!value) return defaultProfiles;
+  })];
   const parsed = z.array(modelProfileSchema).min(1).parse(JSON.parse(value));
   const ids = new Set(parsed.map((profile) => profile.id));
   if (ids.size !== parsed.length) throw new Error("MODEL_PROFILES_JSON contains duplicate IDs.");

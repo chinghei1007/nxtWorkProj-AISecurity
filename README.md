@@ -46,7 +46,9 @@ The existing local .env in this workspace has already been supplemented with the
 
 ## Model configuration
 
-Shared profiles are defined in MODEL_PROFILES_JSON. Keys remain separate environment variables:
+For one shared OpenAI-compatible model, set `SHARED_MODEL_ID`, `SHARED_MODEL_NAME`, and `SHARED_MODEL_BASE_URL` in `.env`, and set `SHARED_MODEL_API_KEY` there or in the server's secret environment. Restart the API after changing these values. If none is set, the legacy `GROQ_API_KEY` defaults continue to work. A newly configured model requires `SHARED_MODEL_API_KEY` so that a legacy Groq key is never sent to another provider. Never commit the key. See `.env.example` for a Cohere example.
+
+For multiple shared profiles, use `MODEL_PROFILES_JSON`; it takes precedence over the single-model settings. Keys remain separate environment variables:
 
 ~~~json
 [

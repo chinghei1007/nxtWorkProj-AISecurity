@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, LockKeyhole, ShieldCheck } from "lucide-react";
+import { ArrowRight, LockKeyhole } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { InlineAlert } from "../components/InlineAlert";
@@ -28,10 +28,7 @@ export function LoginPage() {
         <div className="absolute -right-24 top-24 h-72 w-72 rounded-full border border-blue-400/20" />
         <div className="absolute -right-8 top-40 h-40 w-40 rounded-full border border-blue-400/20" />
         <div className="relative flex items-center gap-3">
-          <div className="grid h-11 w-11 place-items-center rounded-xl bg-blue-500">
-            <ShieldCheck className="h-6 w-6" />
-          </div>
-          <span className="text-lg font-bold tracking-tight">Sentinel</span>
+          <span className="text-lg font-bold tracking-tight">AI Security Check</span>
         </div>
 
         <div className="relative max-w-xl pb-12">
@@ -55,10 +52,7 @@ export function LoginPage() {
       <main className="flex min-h-screen items-center justify-center bg-slate-50 px-5 py-10 sm:px-10">
         <div className="w-full max-w-md">
           <div className="mb-9 flex items-center gap-3 lg:hidden">
-            <div className="grid h-10 w-10 place-items-center rounded-xl bg-blue-600 text-white">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
-            <span className="font-bold text-slate-950">Sentinel</span>
+            <span className="font-bold text-slate-950">AI Security Check</span>
           </div>
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-600">
             Welcome back
