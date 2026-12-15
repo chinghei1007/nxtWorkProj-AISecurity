@@ -16,8 +16,12 @@ for (const candidate of [
 
 const prisma = new PrismaClient();
 
-const username = process.env.SEED_ADMIN_USERNAME ?? "chinghei1007";
-const password = process.env.SEED_ADMIN_PASSWORD ?? "Oct0puspass";
+const username = process.env.SEED_ADMIN_USERNAME?.trim();
+const password = process.env.SEED_ADMIN_PASSWORD;
+
+if (!username || !password || password.length < 12 || password === "Oct0puspass") {
+  throw new Error("Set SEED_ADMIN_USERNAME and a unique SEED_ADMIN_PASSWORD of at least 12 characters before seeding.");
+}
 
 try {
   const existing = await prisma.user.findUnique({
@@ -38,11 +42,10 @@ try {
     });
     console.log(`Seeded administrator: ${username}`);
   } else {
-    await prisma.user.update({
-      where: { id: existing.id },
-      data: { role: "ADMIN", status: "ACTIVE", accessTier: "FULL_DEMO", expiresAt: null },
-    });
-    console.log(`Administrator already exists: ${username}`);
+    if (existing.role !== "ADMIN") {
+      throw new Error("The selected username already belongs to a non-administrator; no changes were made.");
+    }
+    console.log(`Administrator already exists; no changes made: ${username}`);
   }
 } finally {
   await prisma.$disconnect();

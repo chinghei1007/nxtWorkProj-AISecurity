@@ -1,0 +1,4 @@
+interface:
+  display_name: "Security Code Audit"
+  short_description: "Deep code review for security flaws"
+  default_prompt: "Use $security-code-audit to review this repository for exploitable security vulnerabilities."

@@ -20,7 +20,7 @@ Prerequisites: Node.js 22+, npm, and Docker.
    npm install
    ~~~
 
-2. Merge the values from .env.example into .env. Keep existing provider keys. Generate a credential-encryption key with:
+2. Merge the values from .env.example into .env. Keep existing provider keys. Set a unique `POSTGRES_PASSWORD` and put the same URL-encoded password in `DATABASE_URL`. Set `SEED_ADMIN_USERNAME` and a unique `SEED_ADMIN_PASSWORD` of at least 12 characters. Generate a credential-encryption key with:
 
    ~~~powershell
    node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
@@ -40,9 +40,9 @@ Prerequisites: Node.js 22+, npm, and Docker.
    npm run dev
    ~~~
 
-Open [http://localhost:5173](http://localhost:5173). The initial local administrator is chinghei1007 with temporary password Oct0puspass. Sentinel requires a new 12-character password immediately after login.
+Open [http://localhost:5173](http://localhost:5173). Sign in with the administrator credentials you configured. Sentinel requires a new 12-character password immediately after the first login. Seeding does not promote or reactivate an existing account.
 
-The existing local .env in this workspace has already been supplemented with the database URL and a randomly generated encryption key. It remains ignored by Git.
+The `.env` file is ignored by Git. PostgreSQL is published only on localhost. For an existing database volume, changing `POSTGRES_PASSWORD` does not change the database password; rotate the database role password separately and update `DATABASE_URL`.
 
 ## Model configuration
 
