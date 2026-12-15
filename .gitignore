@@ -10,3 +10,4 @@ apps/api/prisma/dev.db*
 *.log
 __pycache__/
 .DS_Store
+/usedSkills
