@@ -71,7 +71,7 @@ export function ScanPage() {
 
   return (
     <div>
-      <PageHeader eyebrow="New anonymous audit" title="Inspect source code" description="No account is required. The server report expires after 24 hours; full submitted source is never stored." action={activeModel && <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600"><Sparkles className="h-3.5 w-3.5 text-blue-600" /><span className="truncate">{activeModel.label}</span></div>} />
+      <PageHeader eyebrow="New anonymous audit" title="Inspect source code" description="No account is required. Reports expire after 24 hours and may include source excerpts." action={activeModel && <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600"><Sparkles className="h-3.5 w-3.5 text-blue-600" /><span className="truncate">{activeModel.label}</span></div>} />
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1.2fr)_340px]">
         <form className="card overflow-hidden" onSubmit={(event) => { event.preventDefault(); setResult(null); scan.mutate(); }}>
           <div className="flex flex-col gap-4 border-b border-slate-200 p-4 sm:flex-row sm:items-end sm:p-5">
@@ -86,7 +86,7 @@ export function ScanPage() {
             <Turnstile ref={turnstile} siteKey={turnstileSiteKey} onSuccess={setTurnstileToken} onExpire={() => setTurnstileToken("")} options={{ action: "scan", size: "flexible" }} />
             {scan.error && <InlineAlert>{messageFrom(scan.error)}</InlineAlert>}
             {!activeModel?.available && <InlineAlert>The selected model is unavailable. Choose another model first.</InlineAlert>}
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><p className="inline-flex items-center gap-2 text-xs leading-5 text-slate-500"><Lock className="h-3.5 w-3.5 shrink-0" />Source is analyzed as text and discarded after inference.</p><button className="btn-primary shrink-0" disabled={scan.isPending || !turnstileToken || !activeModel?.available || source.trim().length === 0}><ScanLine className="h-4 w-4" />{scan.isPending ? "Running audit…" : "Run security scan"}</button></div>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><p className="inline-flex items-center gap-2 text-xs leading-5 text-slate-500"><Lock className="h-3.5 w-3.5 shrink-0" />Source is sent to the selected model provider. Reports may retain a preview and excerpts.</p><button className="btn-primary shrink-0" disabled={scan.isPending || !turnstileToken || !activeModel?.available || source.trim().length === 0}><ScanLine className="h-4 w-4" />{scan.isPending ? "Running audit…" : "Run security scan"}</button></div>
           </div>
         </form>
         <aside className="space-y-4">

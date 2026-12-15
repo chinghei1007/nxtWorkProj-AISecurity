@@ -5,6 +5,7 @@ import {
   validateGeminiKeyInputSchema,
 } from "@secure-scan/contracts";
 import { Hono } from "hono";
+import { bodyLimit } from "hono/body-limit";
 import { z } from "zod";
 import { defaultProfileId, modelProfiles, profileBaseUrl, profileSecret, sharedDailyCap } from "./config";
 import { sha256 } from "./lib/capabilities";
@@ -42,6 +43,12 @@ app.use("/api/*", async (c, next) => {
   }
   await next();
 });
+
+// Bound encoded JSON before parsing, including when Content-Length is absent.
+app.use("/api/*", bodyLimit({
+  maxSize: 512 * 1024,
+  onError: (c) => c.json({ error: { code: "BODY_TOO_LARGE", message: "The request body is too large." } }, 413),
+}));
 
 async function requestJson(c: { req: { json(): Promise<unknown> } }) {
   try {

@@ -6,7 +6,7 @@ The local PostgreSQL/Docker edition remains on `master`. `docker-compose.yml` is
 
 ## Data and security behavior
 
-- Submitted source is capped at 50,000 characters, analyzed as untrusted text, never executed, and never stored in full.
+- Submitted source is capped at 50,000 characters, sent to the selected model provider, analyzed as untrusted text, and never executed. Reports store a preview and bounded evidence excerpts; short submissions or overlapping excerpts may retain all submitted source. Provider retention is governed by the selected provider.
 - Obvious prose is rejected before Turnstile or provider inference with `NOT_CODE`.
 - A successful scan receives a random, case-sensitive 12-character access code and a separate 256-bit management token. D1 stores only their SHA-256 hashes.
 - Access codes permit view/export. Management tokens permit rename/delete and are returned only when a scan is created.

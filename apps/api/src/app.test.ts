@@ -5,6 +5,16 @@ import type { Env } from "./types";
 afterEach(() => vi.unstubAllGlobals());
 
 describe("anonymous Worker API boundary", () => {
+  it("rejects oversized requests before parsing, even without Content-Length", async () => {
+    const response = await app.request("http://scanner.test/api/scans", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ source: "x".repeat(512 * 1024) }),
+    }, {} as Env);
+    expect(response.status).toBe(413);
+    await expect(response.json()).resolves.toMatchObject({ error: { code: "BODY_TOO_LARGE" } });
+  });
+
   it("rejects prose before rate limiting, Turnstile, or a provider call", async () => {
     const providerFetch = vi.fn();
     vi.stubGlobal("fetch", providerFetch);
